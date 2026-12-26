@@ -1,0 +1,10 @@
+*.o
+!gfx.o
+a.out
+.DS_Store
+chess-engine-final-project/project
+chess-engine-final-project/tests/perft
+fractals/fractals
+gfx-shapes-motion/bounce
+gfx-shapes-motion/funanim
+gfx-shapes-motion/symbol

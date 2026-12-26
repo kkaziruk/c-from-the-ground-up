@@ -6,9 +6,6 @@
 // Handles all core rules of chess: movement, check, mate, promotion, and chaos.
 // And yes, it also handles en passent, Ramzi! Tsk, mechanical engineers.
 
-// Flag to suppress output messages (used during move testing for legal moves)
-static int suppressOutput = 0;
-
 // Internal helper prototypes
 static bool is_in_check(const GameState *game, Color color);
 static bool is_square_attacked(const GameState *game, Color byColor, int row, int col);
@@ -66,7 +63,8 @@ void init_game(GameState *game) {
     game->en_passant_row = -1;
 }
 
-bool move_piece(GameState *game, int srcRow, int srcCol, int destRow, int destCol) {
+// Play a move if it is legal. Does not check whether it ends the game.
+static bool apply_move(GameState *game, int srcRow, int srcCol, int destRow, int destCol) {
     if(game->gameOver) return false;
 
     if(srcRow < 0 || srcRow > 7 || srcCol < 0 || srcCol > 7 ||
@@ -128,11 +126,12 @@ bool move_piece(GameState *game, int srcRow, int srcCol, int destRow, int destCo
             int rookCol = (dc == 2) ? 7 : 0;
             Piece *rook = &game->board[srcRow][rookCol];
             if(rook->type == ROOK && rook->color == currentColor && !rook->hasMoved) {
-                bool pathClear = true;
-                for(int i = 1; i < abs(dc); i++) {
-                    int cc = srcCol + i*(dc/abs(dc));
-                    if(game->board[srcRow][cc].type != NONE ||
-                       is_square_attacked(game, opponentColor, srcRow, cc)) {
+                bool pathClear = !is_square_attacked(game, opponentColor, srcRow, srcCol + dc/2);
+                // Every square between king and rook must be empty. On the
+                // queenside that includes the b-file, which the king never crosses.
+                int step = (dc > 0 ? 1 : -1);
+                for(int cc = srcCol + step; cc != rookCol; cc += step) {
+                    if(game->board[srcRow][cc].type != NONE) {
                         pathClear = false;
                         break;
                     }
@@ -190,28 +189,28 @@ bool move_piece(GameState *game, int srcRow, int srcCol, int destRow, int destCo
     game->turn = opponentColor;
     game->selectedRow = -1;
     game->selectedCol = -1;
+    return true;
+}
 
+bool move_piece(GameState *game, int srcRow, int srcCol, int destRow, int destCol) {
+    if(!apply_move(game, srcRow, srcCol, destRow, destCol)) return false;
+
+    Color opponentColor = game->turn;
     bool oppInCheck = is_in_check(game, opponentColor);
-
-    // Add recursion guard here
-    if (suppressOutput > 10) return true;
-
     bool oppHasMoves = has_any_legal_moves(game, opponentColor);
 
     if(oppInCheck && !oppHasMoves) {
         game->status = (opponentColor == WHITE ? BLACK_WON : WHITE_WON);
         game->gameOver = true;
-        if(!suppressOutput)
-            printf("Checkmate! %s wins.\n", opponentColor == WHITE ? "Black" : "White");
+        printf("Checkmate! %s wins.\n", opponentColor == WHITE ? "Black" : "White");
     } else if(!oppInCheck && !oppHasMoves) {
         game->status = DRAW;
         game->gameOver = true;
-        if(!suppressOutput)
-            printf("Stalemate. It's a draw.\n");
+        printf("Stalemate. It's a draw.\n");
     } else {
         game->status = ONGOING;
         game->gameOver = false;
-        if(oppInCheck && !suppressOutput)
+        if(oppInCheck)
             printf("Check!\n");
     }
 
@@ -379,7 +378,6 @@ static bool has_any_legal_moves(GameState *game, Color color) {
     // Save current turn and temporarily set turn to the color we want to test
     Color originalTurn = game->turn;
     game->turn = color;
-    suppressOutput++;  // suppress console messages during simulation
     bool foundMove = false;
     for(int r = 0; r < 8 && !foundMove; ++r) {
         for(int c = 0; c < 8 && !foundMove; ++c) {
@@ -389,14 +387,13 @@ static bool has_any_legal_moves(GameState *game, Color color) {
                     if(r == rr && c == cc) continue;
                     if(game->board[rr][cc].type != NONE && game->board[rr][cc].color == color) continue;
                     GameState tempState = *game;
-                    if(move_piece(&tempState, r, c, rr, cc)) {
+                    if(apply_move(&tempState, r, c, rr, cc)) {
                         foundMove = true;
                     }
                 }
             }
         }
     }
-    suppressOutput--;
     game->turn = originalTurn;
     return foundMove;
 }
