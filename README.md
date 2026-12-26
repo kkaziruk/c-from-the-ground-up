@@ -1,3 +1,5 @@
+![C from the ground up: chess, fractals and data structures in plain C](docs/header.png)
+
 # C from the ground up
 
 Coursework from Fundamentals of Computing (CSE 20311) at the University of Notre Dame, Spring 2025. It starts with reading two integers and ends with a complete chess rules engine.
