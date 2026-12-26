@@ -1,8 +1,8 @@
-![C from the ground up: a chess rules engine, fractals and data structures in plain C](docs/header.png)
+![C from the ground up: a chess game, fractals and more, in C](docs/header.png)
 
 # C from the ground up
 
-A chess rules engine whose move counts match published reference values, with fractals, a crossword generator and Conway's Game of Life, all in plain C.
+This is my C from Fundamentals of Computing. There's a two-player chess game, fractals, a crossword generator and Conway's Game of Life.
 
 Coursework from Fundamentals of Computing (CSE 20311) at the University of Notre Dame, Spring 2025.
 
