@@ -1,8 +1,10 @@
-![C from the ground up: chess, fractals and data structures in plain C](docs/header.png)
+![C from the ground up: a chess rules engine, fractals and data structures in plain C](docs/header.png)
 
 # C from the ground up
 
-Coursework from Fundamentals of Computing (CSE 20311) at the University of Notre Dame, Spring 2025. It starts with reading two integers and ends with a complete chess rules engine.
+A chess rules engine whose move counts match published reference values, with fractals, a crossword generator and Conway's Game of Life, all in plain C.
+
+Coursework from Fundamentals of Computing (CSE 20311) at the University of Notre Dame, Spring 2025. It starts with reading two integers.
 
 ## Chess
 
