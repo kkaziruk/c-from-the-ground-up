@@ -4,7 +4,7 @@
 
 A chess rules engine whose move counts match published reference values, with fractals, a crossword generator and Conway's Game of Life, all in plain C.
 
-Coursework from Fundamentals of Computing (CSE 20311) at the University of Notre Dame, Spring 2025. It starts with reading two integers.
+Coursework from Fundamentals of Computing (CSE 20311) at the University of Notre Dame, Spring 2025.
 
 ## Chess
 
