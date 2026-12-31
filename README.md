@@ -1,10 +1,8 @@
-![C from the ground up: a chess game, fractals and more, in C](docs/header.png)
+![C from the ground up: a two-player chess game and other coursework](docs/header.png)
 
 # C from the ground up
 
-This is my C from Fundamentals of Computing. There's a two-player chess game, fractals, a crossword generator and Conway's Game of Life.
-
-Coursework from Fundamentals of Computing (CSE 20311) at the University of Notre Dame, Spring 2025.
+This is my C coursework from Fundamentals of Computing (CSE 20311) at the University of Notre Dame, Spring 2025. The biggest piece is a two-player chess game.
 
 ## Chess
 
